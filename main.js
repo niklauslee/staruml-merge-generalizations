@@ -86,7 +86,7 @@ function init () {
   app.toolbar.addButton({
     id: 'toolbar-merge-generalizations',
     title: 'Merge Generalizations',
-    icon: __dirname + '/stylesheets/icon_merge-generalizations.svg',
+    icon: __dirname + '/icon_merge-generalizations.svg',
     command: 'merge-generalizations:merge'
   })
 }
