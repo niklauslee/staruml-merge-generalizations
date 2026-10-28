@@ -21,9 +21,6 @@
  *
  */
 
-// Toolbar Button
-var $button = $("<a id='toolbar-merge-generalizations' href='#' title='Merge Generalizations'></a>")
-
 /**
  * Return generalization views of a given view.
  */
@@ -83,13 +80,15 @@ function handleMerge () {
 }
 
 function init () {
-  // Toolbar Button
-  $('#toolbar .buttons').append($button)
-  $button.click(function () {
-    app.commands.execute('merge-generalizations:merge')
-  })
-
   app.commands.register('merge-generalizations:merge', handleMerge)
+
+  // Toolbar Button
+  app.toolbar.addButton({
+    id: 'toolbar-merge-generalizations',
+    title: 'Merge Generalizations',
+    icon: __dirname + '/stylesheets/icon_merge-generalizations.svg',
+    command: 'merge-generalizations:merge'
+  })
 }
 
 exports.init = init
